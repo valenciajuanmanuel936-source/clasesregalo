@@ -1,0 +1,71 @@
+/* ===== Plataforma de clases · usa los tokens de styles.css ===== */
+
+.clases-page main{min-height:60vh}
+
+/* Hero */
+.clases-hero{max-width:760px;margin:0 auto;text-align:center;padding:56px 20px 8px}
+.clases-hero h1{
+  font-family:var(--font-brand);font-weight:700;letter-spacing:.03em;
+  font-size:clamp(1.9rem,6vw,3rem);margin:.1em 0 .25em;
+}
+.clases-hero__sub{color:var(--ink-soft);font-size:1.08rem;max-width:34ch;margin:0 auto 8px}
+
+/* Prompt inicial */
+.clases-prompt{text-align:center;padding:24px 20px 72px}
+.clases-prompt p{color:var(--ink-soft);font-size:1.05rem}
+
+/* Panel */
+.clases-panel{max-width:900px;margin:0 auto;padding:16px 20px 72px}
+
+/* ---- Estado bloqueado ---- */
+.lock{
+  max-width:460px;margin:0 auto;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:40px 30px;
+}
+.lock__icon{
+  width:66px;height:66px;margin:0 auto 16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--brand-soft);color:var(--brand);
+}
+.lock__title{font-size:1.5rem;margin-bottom:8px}
+.lock__title span{color:var(--brand)}
+.lock__text{color:var(--ink-soft);font-size:1rem;margin:0 0 22px}
+
+.code-form{display:flex;gap:10px;flex-wrap:wrap}
+.code-form__input{
+  flex:1 1 160px;min-width:0;font:inherit;font-size:1.15rem;letter-spacing:.14em;text-align:center;
+  text-transform:uppercase;padding:14px 16px;border:2px solid var(--line);border-radius:999px;
+  color:var(--ink);background:#fff;transition:border-color .2s;
+}
+.code-form__input:focus{outline:none;border-color:var(--brand)}
+.code-form__input::placeholder{letter-spacing:.02em;text-transform:none;color:#b7b1a8;font-size:.95rem}
+.code-form__btn{flex:0 0 auto;padding:14px 24px}
+
+.code-form__msg{min-height:1.2em;margin:14px 0 0;font-size:.95rem;font-weight:600}
+.code-form__msg.is-error{color:#c0392b}
+.code-form__msg.is-hint{color:var(--brand)}
+
+.lock__help{margin:22px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.lock__help a{color:var(--brand);font-weight:600;text-decoration:underline}
+
+/* ---- Estado desbloqueado ---- */
+.unlocked__head{text-align:center;max-width:640px;margin:0 auto 30px}
+.video-grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:720px){ .video-grid{grid-template-columns:1fr 1fr} }
+
+.video-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.video-card__frame{position:relative;width:100%;aspect-ratio:16/9;background:#0e0e12}
+.video-card__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-card__body{padding:18px 20px}
+.video-card__kicker{
+  text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:600;color:var(--brand);
+}
+.video-card__title{font-size:1.25rem;margin:6px 0 4px}
+.video-card__coach{color:var(--ink-soft);font-size:.9rem}
+
+/* Placeholder cuando aún no hay ID de video */
+.video-card__frame--empty{display:flex;align-items:center;justify-content:center;color:#8a8f98;
+  font-size:.9rem;text-align:center;padding:20px;background:var(--cream-2)}
+
+/* Panel activo / prompt oculto se controlan con [hidden] desde el HTML/JS */

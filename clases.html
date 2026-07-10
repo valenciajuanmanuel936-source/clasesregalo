@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tus clases · Dentro del Hábito</title>
+  <meta name="description" content="Accede a las clases gratis incluidas con tu libreta Dentro del Hábito. Ingresa el código de acceso de tu compra." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Cinzel:wght@500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="clases.css" />
+  <link rel="icon" href="img/portada-mujer.jpeg" />
+</head>
+<body class="clases-page">
+
+  <!-- ===== BARRA SUPERIOR ===== -->
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">DENTRO DEL HÁBITO</a>
+    <a class="topbar__cta" href="index.html">← Volver a la tienda</a>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="clases-hero">
+      <p class="eyebrow center">Contenido exclusivo para compradores</p>
+      <h1>Tus clases gratis</h1>
+      <p class="clases-hero__sub">Incluidas con tu libreta. Elige tu versión e ingresa el código de acceso que recibiste al confirmar tu compra.</p>
+
+      <!-- Selector de versión -->
+      <div class="version-picker version-picker--center" aria-label="Elige tu versión">
+        <span class="version-picker__label">¿Cuál es tu libreta?</span>
+        <div class="version-picker__opts" role="radiogroup">
+          <button class="vopt" data-version="Mujer" role="radio" aria-checked="false">Mujer 🌸</button>
+          <button class="vopt" data-version="Hombre" role="radio" aria-checked="false">Hombre 🔷</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROMPT INICIAL (antes de elegir versión) ===== -->
+    <section class="clases-prompt" data-prompt>
+      <p>👆 Elige tu versión arriba para continuar.</p>
+    </section>
+
+    <!-- ===== PANEL DE CLASES (uno por versión) ===== -->
+    <section class="clases-panel" data-panel hidden>
+
+      <!-- Estado bloqueado -->
+      <div class="lock" data-lock>
+        <div class="lock__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h2 class="lock__title">Clases de <span data-version-name>tu versión</span></h2>
+        <p class="lock__text">Ingresa tu código de acceso para desbloquear tus <span data-count>2</span> clases.</p>
+
+        <form class="code-form" data-form autocomplete="off">
+          <input class="code-form__input" data-input type="text" inputmode="text"
+                 placeholder="Tu código (ej. M4K7Q2)" aria-label="Código de acceso"
+                 maxlength="20" autocapitalize="characters" />
+          <button class="btn btn--primary code-form__btn" type="submit">Desbloquear</button>
+        </form>
+        <p class="code-form__msg" data-msg role="status" aria-live="polite"></p>
+
+        <p class="lock__help">
+          ¿No tienes tu código o no funciona?
+          <a data-wa-help href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </p>
+      </div>
+
+      <!-- Estado desbloqueado -->
+      <div class="unlocked" data-unlocked hidden>
+        <div class="unlocked__head">
+          <p class="eyebrow center">Acceso concedido ✓</p>
+          <h2 class="section-title center">Tus clases · versión <span data-version-name>—</span></h2>
+          <p class="section-lead">Disfruta tus clases. Guarda esta página en tus favoritos para volver cuando quieras.</p>
+        </div>
+        <div class="video-grid" data-videos><!-- se llena con JS --></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="footer__brand">DENTRO DEL HÁBITO</p>
+    <p class="footer__tag">Habit tracker físico · Hecho en Bogotá, Colombia</p>
+    <div class="footer__social">
+      <a href="https://www.instagram.com/almara.coach_/" target="_blank" rel="noopener">Instagram · @almara.coach_</a>
+      <a href="https://www.instagram.com/its.juanma_/" target="_blank" rel="noopener">Instagram · @its.juanma_</a>
+    </div>
+    <p class="footer__legal">© <span id="year"></span> Dentro del Hábito. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="config-clases.js" defer></script>
+  <script src="clases.js" defer></script>
+</body>
+</html>
